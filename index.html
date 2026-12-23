@@ -634,7 +634,7 @@ SOFTWARE.
 </script></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<audio id="soundtrack" preload="none" muted loop></audio>
+<audio id="soundtrack" preload="none" muted loop><source src="videoplayback.mp4" type="audio/mp4"></audio>
 <button id="sound-toggle" type="button">播放音乐</button>
 <div class="stage">
 
@@ -4265,6 +4265,31 @@ const noelPhotoFrames = (() => {
   } else renderer.setAnimationLoop(frame);
 })();
 
+</script>
+<script>
+  const soundtrack = document.getElementById('soundtrack');
+  const soundToggle = document.getElementById('sound-toggle');
+  soundToggle.addEventListener('click', async () => {
+    if (!soundtrack.paused) {
+      soundtrack.pause();
+      return;
+    }
+    soundtrack.muted = false;
+    soundtrack.volume = 0.5;
+    try {
+      await soundtrack.play();
+    } catch {
+      soundToggle.textContent = '音乐暂不可播放';
+    }
+  });
+  soundtrack.addEventListener('play', () => {
+    soundToggle.textContent = '暂停音乐';
+    soundToggle.setAttribute('aria-pressed', 'true');
+  });
+  soundtrack.addEventListener('pause', () => {
+    soundToggle.textContent = '播放音乐';
+    soundToggle.setAttribute('aria-pressed', 'false');
+  });
 </script>
 
 </body>
