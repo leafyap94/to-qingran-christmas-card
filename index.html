@@ -1,6 +1,8 @@
+Warning: fs was declared with const; use let for reassignable variables.
+Warning: b was declared with const; use let for reassignable variables.
 <!doctype html>
 <!DOCTYPE html>
-<html data-event-name="圣诞节" data-event-date="" data-paper-sound="false" data-volume="0.5" data-paper="ivory" lang="zh-CN" data-typing="true" data-wish-star="true" data-secret="愿你圣诞有光，岁末有暖，来年有盼。" data-tree-template="heart" data-tree-theme="rose">
+<html data-event-name="圣诞节" data-event-date="" data-paper-sound="false" data-volume="0.5" data-paper="ivory" lang="zh-CN" data-typing="true" data-wish-star="true" data-secret="圣诞快乐，愿你平安顺遂。" data-tree-template="heart" data-tree-theme="rose">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -634,8 +636,8 @@ SOFTWARE.
 </script></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<audio id="soundtrack" preload="none" muted loop><source src="videoplayback.mp4" type="audio/mp4"></audio>
-<button id="sound-toggle" type="button">播放音乐</button>
+<audio id="soundtrack" src="music.mp4" preload="none" loop></audio>
+<button id="sound-toggle" type="button" aria-pressed="false">播放音乐</button>
 <div class="stage">
 
   <section class="handwriting-panel">
@@ -651,7 +653,7 @@ SOFTWARE.
   <section class="wish-panel" aria-label="圣诞诗">
     <div class="poem-window" tabindex="0">
       <div class="poem-track" id="poem-track">
-        <div class="poem-copy"><p class="wish-to">To 椰椰</p><p>愿你圣诞有光，岁末有暖，来年有盼。</p><p>圣诞快乐，愿你平安喜乐，遇见美好的小惊喜。</p><p>愿灯火可亲，岁岁平安；圣诞快乐。</p></div>
+        <div class="poem-copy"><p class="wish-to">To 清然</p><p>圣诞的意义，从来不只是礼物和仪式，而是身边有人愿意陪你，把普通的日子过得热气腾腾。</p><p class="wish-salute">你是我生命里最珍贵的幸运之一，圣诞快乐。</p><p>圣诞树再璀璨，也及不上你笑起来的样子；愿我们年年岁岁都能一起过。</p></div>
       </div>
     </div>
   </section>
@@ -674,12 +676,12 @@ SOFTWARE.
       <div class="book">
         <div class="page paper">
           <div class="note" role="region" aria-label="贺卡内容">
-            <div class="dear">To 椰椰，</div>
-            <div class="message">愿你圣诞有光，岁末有暖，来年有盼。
+            <div class="dear">To 清然，</div>
+            <div class="message">圣诞的意义，从来不只是礼物和仪式，而是身边有人愿意陪你，把普通的日子过得热气腾腾。
 
-圣诞快乐，愿你平安喜乐，遇见美好的小惊喜。
+你是我生命里最珍贵的幸运之一，圣诞快乐。
 
-愿灯火可亲，岁岁平安；圣诞快乐。</div>
+圣诞树再璀璨，也及不上你笑起来的样子；愿我们年年岁岁都能一起过。</div>
             <div class="sign">Kevin</div>
           </div>
         </div>
@@ -4266,31 +4268,9 @@ const noelPhotoFrames = (() => {
 })();
 
 </script>
-<script>
-  const soundtrack = document.getElementById('soundtrack');
-  const soundToggle = document.getElementById('sound-toggle');
-  soundToggle.addEventListener('click', async () => {
-    if (!soundtrack.paused) {
-      soundtrack.pause();
-      return;
-    }
-    soundtrack.muted = false;
-    soundtrack.volume = 0.5;
-    try {
-      await soundtrack.play();
-    } catch {
-      soundToggle.textContent = '音乐暂不可播放';
-    }
-  });
-  soundtrack.addEventListener('play', () => {
-    soundToggle.textContent = '暂停音乐';
-    soundToggle.setAttribute('aria-pressed', 'true');
-  });
-  soundtrack.addEventListener('pause', () => {
-    soundToggle.textContent = '播放音乐';
-    soundToggle.setAttribute('aria-pressed', 'false');
-  });
-</script>
 
+<script>
+(()=>{const audio=document.getElementById("soundtrack"),button=document.getElementById("sound-toggle");button.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();button.textContent="暂停音乐";button.setAttribute("aria-pressed","true")}catch(e){button.textContent="音乐暂不可播放"}}else{audio.pause();button.textContent="播放音乐";button.setAttribute("aria-pressed","false")}});audio.addEventListener("ended",()=>{button.textContent="播放音乐";button.setAttribute("aria-pressed","false")})})();
+</script>
 </body>
 </html>
